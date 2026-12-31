@@ -25,17 +25,640 @@ select{padding:9px 12px;border:1px solid var(--line);border-radius:9px;backgroun
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:760px){.kpi{grid-column:span 6}.wide,.side,.half{grid-column:span 12}.barrow{grid-template-columns:115px 1fr 35px}}
 @media print{nav,select{display:none}.panel{display:block!important}.card{break-inside:avoid}body{background:white}}
+
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0}
+.process .step{background:#edf5fa;border:1px solid var(--line);border-radius:11px;padding:13px 10px;text-align:center}
+.process .step b{display:block;color:var(--blue);font-size:12px;margin-bottom:5px}
+.process .step span{font-size:11px;color:var(--muted)}
+.case{border:1px solid var(--line);border-radius:13px;padding:17px;margin:12px 0;background:#fff}
+.casehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.casehead h3{margin:0}
+.casegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}
+.casecell{background:#f5f8fb;border-radius:9px;padding:11px}
+.casecell b{display:block;color:var(--blue);font-size:11px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.casecell span{font-size:12px;color:var(--ink)}
+.tagline{display:inline-block;padding:4px 8px;border-radius:15px;background:#eaf4f7;color:#286779;font-size:11px;font-weight:700}
+.caprow{display:grid;grid-template-columns:170px 1fr 1.1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.caprow b{color:var(--navy)}
+.callout{padding:15px 17px;border-radius:12px;background:#10243a;color:#fff;margin-top:13px}
+.callout p{color:#dce9f2;margin:6px 0 0;font-size:13px}
+@media(max-width:760px){.process{grid-template-columns:1fr}.casegrid{grid-template-columns:1fr 1fr}.caprow{grid-template-columns:1fr;gap:4px}}
+
+
+
+.cv-download{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;padding:12px 20px;min-height:44px;border-radius:9px;background:#ffffff;color:#123451;text-decoration:none;font-size:14px;font-weight:750;border:1px solid #d7e8f2;box-shadow:0 4px 12px #071a2a2b;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.cv-download:hover{background:#eaf5fa;transform:translateY(-2px);box-shadow:0 6px 16px #071a2a35}
+.cv-download:focus-visible{outline:3px solid #80d5e5;outline-offset:3px}
+.cv-download .download-icon{font-size:18px;line-height:1}
+
+
+.cv-nav-download{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font:inherit;text-decoration:none;white-space:nowrap}
+.cv-nav-download:hover{background:#fff!important;color:#173b59!important;border-color:#fff!important}
+.cv-nav-download:focus-visible{outline:3px solid #8bd9e8;outline-offset:3px}
+
+
+/* Portfolio visual system: refined typography, contrast, hierarchy and data-led highlights */
+:root{
+  --navy:#10263f;
+  --blue:#245f91;
+  --cyan:#20a6a6;
+  --ink:#1d2c3d;
+  --muted:#617286;
+  --bg:#f2f6fa;
+  --line:#dbe5ee;
+  --white:#ffffff;
+  --soft-blue:#edf5fb;
+  --soft-teal:#eaf7f5;
+  --accent:#f0a43a;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,"Aptos","Segoe UI",Roboto,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  letter-spacing:.005em;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 10% 0%,#e7f0f8 0,transparent 34rem),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+header{
+  position:relative;
+  overflow:hidden;
+  padding:44px max(5vw,24px) 32px;
+  background:linear-gradient(118deg,#10243a 0%,#173f62 58%,#216b85 100%);
+  box-shadow:0 10px 28px #10243a18;
+}
+header:after{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  right:-130px;top:-245px;
+  border:1px solid #ffffff1c;border-radius:50%;
+  box-shadow:0 0 0 38px #ffffff08,0 0 0 82px #ffffff06;
+  pointer-events:none;
+}
+header .wrap{position:relative;z-index:1}
+.eyebrow{
+  font-size:11px;
+  letter-spacing:2.2px;
+  font-weight:800;
+  color:#9fe0e2;
+}
+h1{
+  font-size:clamp(34px,5vw,52px);
+  font-weight:800;
+  letter-spacing:-1.6px;
+  margin:10px 0 7px;
+}
+.sub{
+  font-size:clamp(16px,2vw,19px);
+  line-height:1.45;
+  font-weight:500;
+  color:#e0edf5;
+  margin-bottom:20px;
+}
+.contact{font-size:13px;gap:9px 24px;color:#e5f0f7}
+.contact a{text-decoration-thickness:1px;text-underline-offset:3px}
+nav{gap:9px;margin-top:25px}
+.tab{
+  min-height:43px;
+  padding:10px 17px;
+  border:1px solid #ffffff4d;
+  border-radius:999px;
+  background:#ffffff12;
+  color:#f5f9fc;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.005em;
+  transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.tab:hover{transform:translateY(-1px);box-shadow:0 5px 13px #071a2a25}
+.tab.active{
+  background:#fff;
+  color:var(--navy);
+  border-color:#fff;
+  box-shadow:0 4px 14px #071a2a22;
+}
+.cv-nav-download{
+  background:#e8f4f8;
+  color:#123b57;
+  border-color:#e8f4f8;
+  font-weight:800;
+}
+.cv-nav-download:hover{background:#fff!important;color:var(--navy)!important}
+main{max-width:1210px;margin:30px auto;padding:0 24px 58px}
+.sectionhead{align-items:center;margin:7px 0 19px}
+.sectionhead h2{
+  position:relative;
+  font-size:clamp(21px,2.4vw,26px);
+  font-weight:800;
+  letter-spacing:-.55px;
+  color:var(--navy);
+  padding-bottom:7px;
+}
+.sectionhead h2:after{
+  content:"";
+  position:absolute;left:0;bottom:0;
+  width:42px;height:3px;border-radius:4px;
+  background:linear-gradient(90deg,var(--cyan),#8bd4d0);
+}
+.sectionhead p{font-size:13px;line-height:1.55;color:var(--muted);max-width:760px}
+.grid{gap:16px}
+.card{
+  position:relative;
+  background:rgba(255,255,255,.96);
+  border:1px solid #dce6ef;
+  border-radius:17px;
+  padding:21px;
+  box-shadow:0 5px 18px #173b5910;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.card:hover{
+  border-color:#c5d8e7;
+  box-shadow:0 10px 26px #173b5915;
+}
+.card h3{
+  font-size:16px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:-.15px;
+  margin:0 0 11px;
+}
+.card p{font-size:13px;line-height:1.65}
+.card ul{padding-left:19px}
+.card li{font-size:13px;line-height:1.6;margin:5px 0}
+.kpi{
+  overflow:hidden;
+  min-height:150px;
+  background:linear-gradient(145deg,#fff 0%,#f6faff 100%);
+}
+.kpi:before{
+  content:"";
+  position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--cyan),var(--blue));
+}
+.kpi:after{
+  content:"";
+  position:absolute;right:-28px;bottom:-42px;
+  width:105px;height:105px;border-radius:50%;
+  background:radial-gradient(circle,#d9edf4 0%,#eaf4f8 58%,transparent 60%);
+  opacity:.8;
+}
+.kpi .num{
+  position:relative;z-index:1;
+  color:var(--blue);
+  font-size:clamp(28px,3vw,35px);
+  line-height:1.15;
+  font-weight:850;
+  letter-spacing:-1.2px;
+  margin:4px 0 8px;
+}
+.kpi .label{font-size:11px;letter-spacing:.8px;color:#50667b}
+.kpi .note{font-size:12px;line-height:1.5;max-width:95%}
+.num{font-variant-numeric:tabular-nums}
+.pill{
+  padding:6px 10px;
+  margin:4px 4px 1px 0;
+  border:1px solid #d7e7f1;
+  background:#eef5fa;
+  color:#24577d;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.01em;
+}
+.insight{
+  border-left:4px solid var(--cyan);
+  background:linear-gradient(100deg,#edf8f7,#f4f9fb);
+  border-radius:0 10px 10px 0;
+  padding:12px 15px;
+  color:#294356;
+  font-size:13px;
+  line-height:1.6;
+}
+.impact{
+  overflow:hidden;
+  background:linear-gradient(145deg,#fff,#f8fbfe);
+}
+.impact .num{
+  display:inline-flex;
+  align-items:center;
+  min-height:48px;
+  color:var(--blue);
+  font-size:36px!important;
+  letter-spacing:-1.4px;
+}
+.impact b{display:block;color:#263e53;font-size:13px}
+.impact p{margin:7px 0 0}
+.project{
+  height:100%;
+  margin:0;
+  padding:17px;
+  border:1px solid #dce7ef;
+  border-radius:13px;
+  background:linear-gradient(150deg,#fff,#f8fbfd);
+}
+.project h3{font-size:15px}
+.project .stack{
+  display:inline-block;
+  margin:3px 0 8px;
+  color:#187e88;
+  font-size:10px;
+  letter-spacing:.7px;
+}
+.timeline{border-left:2px solid #c9dce8;padding-left:21px}
+.job{padding-bottom:2px;margin-bottom:23px}
+.job:before{background:var(--cyan);box-shadow:0 0 0 4px #e8f6f4}
+.job h3{font-size:15px;line-height:1.45}
+.job .meta{color:#52738d;font-size:12px}
+.process{gap:10px}
+.process .step{
+  position:relative;
+  min-height:108px;
+  display:flex;flex-direction:column;justify-content:center;
+  border:1px solid #d9e7ef;
+  border-radius:13px;
+  background:linear-gradient(150deg,#f8fbfe,#edf5fa);
+  padding:14px 11px;
+  box-shadow:inset 0 1px #fff;
+}
+.process .step b{
+  color:#1c6484;
+  font-size:12px;
+  font-weight:850;
+  margin-bottom:7px;
+}
+.process .step span{font-size:11px;line-height:1.5;color:#5b6e80}
+.casegrid{gap:11px}
+.casecell{
+  border:1px solid #e0eaf1;
+  border-top:3px solid #5a9db2;
+  border-radius:10px;
+  padding:13px;
+  background:#f7fafc;
+}
+.casecell b{font-size:10px;letter-spacing:.65px;color:#28728a;margin-bottom:7px}
+.casecell span{font-size:12px;line-height:1.55;color:#30465a}
+.caprow{
+  grid-template-columns:155px 1fr 1.1fr;
+  gap:14px;
+  padding:13px 0;
+  border-bottom:1px solid #e6edf2;
+  font-size:12px;
+  line-height:1.55;
+}
+.caprow b{font-size:12px;color:#1e587a}
+.tagline{
+  border:1px solid #d5e9ed;
+  background:#edf8f7;
+  color:#24727a;
+  font-size:10px;
+  letter-spacing:.2px;
+  padding:5px 9px;
+}
+.callout{
+  background:linear-gradient(115deg,#10263f,#174d68);
+  border:1px solid #245a75;
+  border-radius:13px;
+  padding:17px 19px;
+  box-shadow:0 7px 18px #10243a1a;
+}
+.callout b{font-size:14px;color:#fff}
+.callout p{font-size:13px;line-height:1.65;color:#d9eaf2}
+select{
+  font:inherit;
+  font-size:12px;
+  font-weight:650;
+  color:#29475e;
+  border:1px solid #d4e1ea;
+  border-radius:9px;
+  padding:10px 13px;
+  box-shadow:0 2px 5px #10243a08;
+}
+button:focus-visible,a:focus-visible,select:focus-visible{
+  outline:3px solid #69c5d0;
+  outline-offset:3px;
+}
+footer{font-size:12px;color:#728295}
+@media(max-width:900px){
+  .kpi{grid-column:span 6}
+  .process{grid-template-columns:repeat(2,1fr)}
+  .casegrid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  header{padding:32px 20px 24px}
+  main{padding:0 15px 40px;margin-top:22px}
+  nav{gap:7px;margin-top:20px}
+  .tab{font-size:12px;padding:9px 13px;min-height:39px}
+  .contact{font-size:12px;gap:7px 14px}
+  .kpi,.wide,.side,.half,.full{grid-column:span 12}
+  .card{padding:17px;border-radius:14px}
+  .sectionhead{align-items:flex-start;flex-direction:column}
+  .sectionhead select{width:100%}
+  .process,.casegrid{grid-template-columns:1fr}
+  .process .step{min-height:82px}
+  .caprow{grid-template-columns:1fr;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
+@media print{
+  body{background:#fff}
+  header{box-shadow:none}
+  nav,select{display:none!important}
+  .panel{display:block!important}
+  .card{box-shadow:none;break-inside:avoid}
+}
+
+
+/* Final visual refinement */
+:root{
+  --navy:#10263f;
+  --blue:#1f5d8b;
+  --cyan:#159a9b;
+  --ink:#1b2b3b;
+  --muted:#5f7184;
+  --bg:#eef3f8;
+  --line:#d7e2ec;
+  --white:#fff;
+  --soft-blue:#eaf2f9;
+  --soft-teal:#e8f5f3;
+  --accent:#e6a044;
+}
+body{
+  background:
+    radial-gradient(ellipse at 88% 4%,rgba(30,119,145,.10),transparent 28rem),
+    linear-gradient(180deg,#f4f7fb 0%,#edf2f7 100%);
+  color:#1b2b3b;
+}
+header{
+  background:linear-gradient(120deg,#0d2238 0%,#153d5e 52%,#17647a 100%);
+  border-bottom:3px solid #159a9b;
+}
+header:before{
+  content:"";
+  position:absolute;
+  width:300px;height:300px;
+  right:8%;bottom:-235px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+.eyebrow{color:#a9e5e2}
+h1{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.12)}
+.sub{color:#e3eef6}
+.tab{
+  background:rgba(255,255,255,.075);
+  border-color:rgba(220,239,249,.30);
+  color:#f3f8fc;
+}
+.tab.active,.tab:hover{
+  background:#fff;
+  color:#10263f;
+  border-color:#fff;
+}
+.cv-nav-download{
+  background:rgba(255,255,255,.075);
+  color:#f3f8fc;
+  border-color:rgba(220,239,249,.30);
+}
+.cv-nav-download:hover{
+  background:#fff;
+  color:#10263f;
+  border-color:#fff;
+}
+main{max-width:1240px}
+.sectionhead{margin-bottom:22px}
+.sectionhead h2{
+  color:#102d49;
+  font-size:clamp(23px,2.6vw,29px);
+  letter-spacing:-.7px;
+}
+.sectionhead h2:after{
+  width:54px;height:4px;
+  background:linear-gradient(90deg,#159a9b,#73c7bd);
+}
+.sectionhead p{font-size:13.5px;color:#627488}
+.card{
+  border-color:#d9e3ec;
+  box-shadow:0 4px 16px rgba(19,51,78,.055);
+}
+.card:hover{
+  transform:translateY(-2px);
+  border-color:#b9d2df;
+  box-shadow:0 11px 25px rgba(19,51,78,.10);
+}
+.card h3{color:#173650}
+.kpi{
+  min-height:158px;
+  background:linear-gradient(145deg,#fff 0%,#f4f9fc 100%);
+}
+.kpi:before{width:5px;background:linear-gradient(180deg,#159a9b,#276a9a)}
+.kpi .num{color:#1c638d}
+.kpi .label{color:#415c73;font-weight:800}
+.kpi .note{color:#697b8d}
+.insight{
+  background:linear-gradient(100deg,#e9f6f4,#f1f7fa);
+  border-left-color:#159a9b;
+  color:#29485a;
+}
+.pill{
+  background:#edf4f9;
+  border-color:#d4e3ed;
+  color:#235a7b;
+}
+.project{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #d9e5ed;
+  border-radius:14px;
+  padding:19px;
+  background:linear-gradient(145deg,#fff 0%,#f5f9fc 100%);
+}
+.project:before{
+  content:"";
+  position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,#159a9b,#3479a2);
+}
+.project h3{font-size:16px;color:#143b59;margin-bottom:8px}
+.project .stack{
+  display:inline-block;
+  padding:5px 8px;
+  margin:2px 0 10px;
+  border-radius:6px;
+  background:#eaf3f8;
+  color:#24627f;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.65px;
+}
+.project p{font-size:13px;line-height:1.7;color:#455b6e}
+.casecell{
+  background:linear-gradient(145deg,#fff,#f4f8fb);
+  border-color:#dce7ee;
+  border-top-color:#239a9d;
+}
+.casecell b{color:#1c7180}
+.caprow b{color:#1b5c7e}
+.tagline{
+  background:#e9f5f4;
+  border-color:#cce7e3;
+  color:#24727a;
+}
+.callout{
+  background:linear-gradient(115deg,#10263f,#164d68);
+  border-color:#1b6074;
+}
+footer{color:#697b8d}
+@media(max-width:760px){
+  header:before{right:-100px}
+  .sectionhead h2{font-size:23px}
+}
+
+
+/* Business impact section: metric-led editorial layout */
+.impact-heading{align-items:flex-end;gap:18px}
+.impact-heading select{min-width:178px;background:#fff}
+.impact-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+  margin:18px 0 25px;
+}
+.impact-tile{
+  position:relative;
+  min-width:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:22px 23px 19px;
+  min-height:252px;
+  border:1px solid #d8e4ec;
+  border-radius:17px;
+  background:linear-gradient(145deg,#fff 0%,#f8fbfd 100%);
+  box-shadow:0 5px 18px rgba(16,38,63,.055);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.impact-tile:after{
+  content:"";
+  position:absolute;
+  width:145px;height:145px;
+  right:-62px;top:-68px;
+  border-radius:50%;
+  border:1px solid rgba(28,128,145,.11);
+  box-shadow:0 0 0 17px rgba(28,128,145,.035),0 0 0 35px rgba(28,128,145,.025);
+  pointer-events:none;
+}
+.impact-tile:hover{
+  transform:translateY(-3px);
+  border-color:#b8d3df;
+  box-shadow:0 12px 27px rgba(16,50,75,.10);
+}
+.impact-topline{display:flex;align-items:center;gap:10px;margin-bottom:14px;z-index:1}
+.impact-icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:39px;height:29px;padding:0 8px;
+  border-radius:8px;background:#e7f3f4;color:#167a83;
+  font-size:9px;font-weight:900;letter-spacing:.7px;
+}
+.impact-category{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:#63798a}
+.impact-value{
+  color:#1d628d;
+  font-size:clamp(42px,5vw,55px);
+  line-height:1;
+  font-weight:850;
+  letter-spacing:-2.4px;
+  font-variant-numeric:tabular-nums;
+  margin:3px 0 10px;
+}
+.impact-value small{font-size:.52em;letter-spacing:-.5px;margin-left:2px}
+.impact-value-text{font-size:clamp(29px,3.6vw,39px);letter-spacing:-1.5px;margin:8px 0 15px}
+.impact-tile h3{font-size:15px;margin:0 0 7px;color:#173b55}
+.impact-tile p{font-size:12.5px;line-height:1.65;color:#607285;margin:0;max-width:610px}
+.impact-foot{
+  display:flex;align-items:center;gap:8px;
+  margin-top:auto;padding-top:16px;
+  color:#527184;font-size:10px;font-weight:750;letter-spacing:.15px;
+}
+.impact-dot{width:7px;height:7px;border-radius:50%;background:#25a0a0;box-shadow:0 0 0 4px #e5f4f2}
+.workflow-track{
+  display:flex;align-items:center;gap:7px;width:100%;
+  margin-top:auto;padding-top:19px;
+}
+.workflow-track span{
+  flex:0 0 auto;padding:7px 9px;border:1px solid #d7e7ed;
+  border-radius:7px;background:#f0f7fa;color:#285b75;
+  font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;
+}
+.workflow-track i{height:2px;flex:1;min-width:7px;background:linear-gradient(90deg,#72b9bb,#c2dce4);position:relative}
+.workflow-track i:after{
+  content:"";position:absolute;right:0;top:-3px;
+  width:6px;height:6px;border-top:2px solid #72aeb8;border-right:2px solid #72aeb8;transform:rotate(45deg)
+}
+.impact-insights-wrap{
+  padding:22px;
+  border:1px solid #d8e4ec;
+  border-radius:17px;
+  background:linear-gradient(145deg,#f8fbfd,#edf4f8);
+}
+.impact-insights-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:15px}
+.impact-overline{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#16838a}
+.impact-insights-heading h3{font-size:19px;margin:5px 0 0;color:#153650}
+.impact-insight-count{font-size:10px;font-weight:800;color:#597589;background:#fff;border:1px solid #dce8ee;border-radius:20px;padding:6px 10px;white-space:nowrap}
+.impact-insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.impact-insight-card{
+  display:flex;gap:11px;align-items:flex-start;
+  padding:15px 14px;border:1px solid #dce7ee;border-radius:12px;
+  background:#fff;min-width:0;
+}
+.insight-number{
+  display:flex;align-items:center;justify-content:center;flex:0 0 29px;height:29px;
+  border-radius:8px;background:#e8f4f3;color:#197d82;
+  font-size:10px;font-weight:900;
+}
+.impact-insight-card h4{font-size:13px;color:#1c4964;margin:2px 0 6px}
+.impact-insight-card p{font-size:11px;line-height:1.6;color:#627486;margin:0 0 9px}
+.impact-insight-card b{font-size:9px;line-height:1.45;color:#287580}
+.impact-action-strip{
+  display:flex;align-items:center;gap:11px;margin-top:13px;
+  padding:13px 15px;border-radius:10px;
+  background:linear-gradient(110deg,#102a43,#174e68);
+}
+.impact-action-mark{font-size:22px;color:#80d5ce;font-weight:700}
+.impact-action-strip p{margin:0;color:#e4f0f5;font-size:12px;line-height:1.6}
+.impact-action-strip b{color:#fff}
+@media(max-width:760px){
+  .impact-heading{align-items:flex-start;flex-direction:column}
+  .impact-heading select{width:100%}
+  .impact-metrics{grid-template-columns:1fr;gap:12px}
+  .impact-tile{min-height:225px;padding:19px}
+  .impact-insights-wrap{padding:16px}
+  .impact-insights-heading{align-items:flex-start;flex-direction:column}
+  .impact-insight-grid{grid-template-columns:1fr}
+  .workflow-track{gap:5px}
+  .workflow-track span{padding:6px 7px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .impact-tile{transition:none}
+}
+
 </style></head>
 <body>
 <header><div class="wrap">
 <div class="eyebrow">Professional portfolio · Data, analytics & business performance</div>
-<h1>Girish Kumar</h1><p class="sub">Data & Business Intelligence Analyst | Business Analytics | MIS Automation</p>
+<h1>Girish Kumar</h1><p class="sub">Data & Business Intelligence Analyst | Business Analytics | MIS & Reporting Automation</p>
 <div class="contact"><span>✉ girishkumawat14@gmail.com</span><span>☎ +91-8890404847</span><span><a href="https://linkedin.com/in/g1rishrk" target="_blank">LinkedIn: linkedin.com/in/g1rishrk</a></span></div>
-<nav><button class="tab active" data-tab="overview">Executive Overview</button><button class="tab" data-tab="impact">Business Impact</button><button class="tab" data-tab="capabilities">Capabilities</button><button class="tab" data-tab="experience">Experience</button><button class="tab" data-tab="projects">Projects</button></nav>
+
+<nav><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="impact">Business Impact</button><button class="tab" data-tab="capabilities">Capabilities</button><button class="tab" data-tab="experience">Experience</button><button class="tab" data-tab="projects">Projects</button><button class="tab" data-tab="thinking">Business Thinking</button><button class="tab" data-tab="solutions">Actionable Solutions</button><a class="tab cv-nav-download" href="Girish_Kumar_CV.pdf" download>Download CV</a></nav>
 </div></header>
 <main>
 <section id="overview" class="panel active">
-<div class="sectionhead"><div><h2>Executive Overview</h2><p>A concise view of experience, measurable outcomes and analytics strengths.</p></div></div>
+<div class="sectionhead"><div><h2>Overview</h2><p>A concise view of experience, measurable outcomes and analytics strengths.</p></div></div>
 <div class="grid">
 <div class="card kpi"><div class="num">6+ yrs</div><div class="label">Data & BI experience</div><div class="note">Analytics, reporting and business intelligence</div></div>
 <div class="card kpi"><div class="num">8+ yrs</div><div class="label">Overall experience</div><div class="note">Analytics and operations roles</div></div>
@@ -45,21 +668,84 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="card side"><h3>Core focus areas</h3><span class="pill">Business intelligence</span><span class="pill">KPI dashboards</span><span class="pill">MIS automation</span><span class="pill">Sales analytics</span><span class="pill">Operations analytics</span><span class="pill">Forecasting</span><span class="pill">Process improvement</span><span class="pill">BRD / FRD</span></div>
 </div></section>
 <section id="impact" class="panel">
-<div class="sectionhead"><div><h2>Business Impact & Insights</h2><p>Evidence-based outcomes stated in the source CV; no additional performance claims added.</p></div><select id="impactFilter" aria-label="Filter impact"><option value="all">All impact areas</option><option value="operations">Operations</option><option value="inventory">Inventory</option><option value="data">Data & reporting</option></select></div>
-<div class="grid">
-<div class="card half impact" data-kind="operations"><h3>Operational efficiency</h3><div class="num" style="font-size:34px;color:var(--blue);font-weight:800">15%</div><b>Reduction in operation delays</b><p class="muted">Used SQL queries and Excel to analyse production data and create efficiency dashboards at Taehwa India Pvt Ltd.</p></div>
-<div class="card half impact" data-kind="inventory"><h3>Inventory optimization</h3><div class="num" style="font-size:34px;color:var(--blue);font-weight:800">12%</div><b>Reduction in inventory waste</b><p class="muted">Applied usage-based stock optimization while managing preventive maintenance schedules across 50+ machines at JRG Automotive.</p></div>
-<div class="card half impact" data-kind="data"><h3>Data analysis scale</h3><div class="num" style="font-size:34px;color:var(--blue);font-weight:800">10K+</div><b>Viewer stream data rows analysed</b><p class="muted">Marketing Ad Analysis assignment used Python, Pandas, Matplotlib and Seaborn to identify optimal ad placement windows.</p></div>
-<div class="card half impact" data-kind="data"><h3>Reporting visibility</h3><div class="num" style="font-size:34px;color:var(--blue);font-weight:800">End-to-end</div><b>Sales-to-installation tracking</b><p class="muted">Built executive reporting around sales pipeline, order status, installation progress, revenue and operational KPIs.</p></div>
-<div class="card full"><h3>Business insight interpretation</h3><div class="insight"><b>Execution:</b> operational dashboards can expose delay patterns and support targeted process improvement.</div><div class="insight"><b>Working capital:</b> usage-based inventory visibility can help reduce avoidable stock waste.</div><div class="insight"><b>Management control:</b> connecting pipeline, order lifecycle and installation status gives stakeholders a shared view of progress and pending actions.</div><p class="muted" style="font-size:11px">The three interpretation statements above are portfolio-level descriptions of the work documented in the CV, not separately measured results.</p></div>
-</div></section>
+<div class="sectionhead impact-heading">
+  <div>
+    <h2>Business Impact & Insights</h2>
+    <p>Selected outcomes and analysis work across operational efficiency, inventory control and management visibility.</p>
+  </div>
+  <select id="impactFilter" aria-label="Filter impact">
+    <option value="all">All impact areas</option>
+    <option value="operations">Operations</option>
+    <option value="inventory">Inventory</option>
+    <option value="data">Data & reporting</option>
+  </select>
+</div>
+
+<div class="impact-metrics">
+  <article class="impact-tile impact" data-kind="operations">
+    <div class="impact-topline"><span class="impact-icon">OPS</span><span class="impact-category">Operational performance</span></div>
+    <div class="impact-value">15<small>%</small></div>
+    <h3>Reduction in operation delays</h3>
+    <p>Used SQL queries and Excel to analyse production data and create efficiency dashboards at Taehwa India Pvt Ltd.</p>
+    <div class="impact-foot"><span class="impact-dot"></span>Process visibility · Delay analysis</div>
+  </article>
+
+  <article class="impact-tile impact" data-kind="inventory">
+    <div class="impact-topline"><span class="impact-icon">INV</span><span class="impact-category">Inventory control</span></div>
+    <div class="impact-value">12<small>%</small></div>
+    <h3>Reduction in inventory waste</h3>
+    <p>Applied usage-based stock optimization while managing preventive maintenance schedules across 50+ machines at JRG Automotive.</p>
+    <div class="impact-foot"><span class="impact-dot"></span>Usage-based planning · Stock optimization</div>
+  </article>
+
+  <article class="impact-tile impact" data-kind="data">
+    <div class="impact-topline"><span class="impact-icon">DATA</span><span class="impact-category">Analysis volume</span></div>
+    <div class="impact-value">10K<small>+</small></div>
+    <h3>Viewer stream data rows analysed</h3>
+    <p>Used Python, Pandas, Matplotlib and Seaborn in a marketing ad analysis assignment to identify optimal ad placement windows.</p>
+    <div class="impact-foot"><span class="impact-dot"></span>Data exploration · Pattern identification</div>
+  </article>
+
+  <article class="impact-tile impact impact-workflow" data-kind="data">
+    <div class="impact-topline"><span class="impact-icon">E2E</span><span class="impact-category">Reporting visibility</span></div>
+    <div class="impact-value impact-value-text">End-to-end</div>
+    <h3>Sales-to-installation tracking</h3>
+    <p>Built executive reporting around sales pipeline, order status, installation progress, revenue and operational KPIs.</p>
+    <div class="workflow-track" aria-label="Sales to installation workflow">
+      <span>Sales</span><i></i><span>Order</span><i></i><span>Dispatch</span><i></i><span>Install</span>
+    </div>
+  </article>
+</div>
+
+<div class="impact-insights-wrap">
+  <div class="impact-insights-heading">
+    <div><span class="impact-overline">FROM METRIC TO MANAGEMENT ACTION</span><h3>Business insight interpretation</h3></div>
+    <span class="impact-insight-count">3 decision lenses</span>
+  </div>
+  <div class="impact-insight-grid">
+    <article class="impact-insight-card">
+      <span class="insight-number">01</span>
+      <div><h4>Improve execution</h4><p>Use production and delay patterns to identify recurring constraints, focus improvement efforts and monitor whether corrective actions reduce delays.</p><b>Management focus: throughput and delivery reliability</b></div>
+    </article>
+    <article class="impact-insight-card">
+      <span class="insight-number">02</span>
+      <div><h4>Protect working capital</h4><p>Connect stock movement and usage trends to identify excess inventory, improve replenishment decisions and reduce avoidable waste.</p><b>Management focus: availability and inventory efficiency</b></div>
+    </article>
+    <article class="impact-insight-card">
+      <span class="insight-number">03</span>
+      <div><h4>Strengthen business control</h4><p>Bring pipeline, order lifecycle and installation status into one view so stakeholders can see progress, risks, ownership and pending actions.</p><b>Management focus: visibility and accountability</b></div>
+    </article>
+  </div>
+  <div class="impact-action-strip"><span class="impact-action-mark">→</span><p><b>My approach:</b> connect each KPI to its business implication, identify the next action, assign ownership and monitor the result.</p></div>
+</div>
+</section>
 <section id="capabilities" class="panel">
 <div class="sectionhead"><div><h2>Capabilities & Toolset</h2><p>Grouped by how the capabilities support business decisions.</p></div></div>
 <div class="grid">
 <div class="card half"><h3>Data & technology</h3><span class="pill">SQL</span><span class="pill">MySQL</span><span class="pill">Advanced Excel</span><span class="pill">Power BI</span><span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">Tableau</span><span class="pill">Looker Studio</span><span class="pill">VBA & Macros</span><span class="pill">Power Query</span><span class="pill">DAX</span><span class="pill">Google Apps Script</span><span class="pill">Google Sheets & Forms</span></div>
 <div class="card half"><h3>Analytics & reporting</h3><span class="pill">KPI dashboard development</span><span class="pill">MIS & management reporting</span><span class="pill">Forecasting & trend analysis</span><span class="pill">Sales analytics</span><span class="pill">ETL</span><span class="pill">Data modelling</span><span class="pill">Revenue & pipeline analysis</span><span class="pill">Data validation</span><span class="pill">Reconciliation</span><span class="pill">What-if analysis</span><span class="pill">AI-assisted automation</span></div>
 <div class="card half"><h3>Business analysis</h3><span class="pill">BRD & FRD</span><span class="pill">Requirement gathering</span><span class="pill">AS-IS / TO-BE</span><span class="pill">Gap analysis</span><span class="pill">UAT & test scenarios</span><span class="pill">Process improvement</span><span class="pill">Workflow optimization</span><span class="pill">Project coordination</span><span class="pill">Stakeholder collaboration</span></div>
-<div class="card half"><h3>Enterprise systems & AI</h3><span class="pill">Salesforce (CRM)</span><span class="pill">Microsoft Dynamics 365</span><span class="pill">ERP systems</span><span class="pill">ChatGPT</span><span class="pill">Claude</span><span class="pill">Gemini</span><p class="muted" style="font-size:12px">Tools and platforms listed in the supplied CV.</p></div>
+<div class="card half"><h3>Enterprise systems & AI</h3><span class="pill">Salesforce (CRM)</span><span class="pill">Microsoft Dynamics 365</span><span class="pill">ERP systems</span><span class="pill">ChatGPT</span><span class="pill">Claude</span><span class="pill">Gemini</span><p class="muted" style="font-size:12px">Applied across business reporting, analytics and automation workflows.</p></div>
 </div></section>
 <section id="experience" class="panel">
 <div class="sectionhead"><div><h2>Professional Experience</h2><p>Career progression across analytics, operations and engineering.</p></div></div>
@@ -70,7 +756,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="job"><h3>Engineer · JRG Automotive Industries India Pvt Ltd</h3><div class="meta">Nov 2016 – Dec 2019</div><ul><li>Managed preventive maintenance schedules across 50+ machines using Excel tracking and performance logs.</li><li>Reduced inventory waste by 12% through usage-based stock optimization.</li><li>Conducted root cause analysis for recurring breakdowns and reduced repair time.</li></ul></div>
 </div></div></section>
 <section id="projects" class="panel">
-<div class="sectionhead"><div><h2>Selected Projects</h2><p>Practical examples of analytics, automation and operational decision support.</p></div></div>
+<div class="sectionhead"><div><h2>Projects</h2><p>Analytics, reporting automation and business process improvement across commercial and operational workflows.</p></div></div>
 <div class="grid">
 <div class="card half"><div class="project"><h3>Sales Operation Dashboard</h3><div class="stack">ADVANCED EXCEL · VBA · POWER BI · SQL</div><p>Executive dashboard to monitor sales pipeline, order status, installation progress, revenue and key business KPIs. Automated daily MIS reporting for faster management visibility.</p></div></div>
 <div class="card half"><div class="project"><h3>Automated Reporting & Email Notification System</h3><div class="stack">GOOGLE SHEETS · EXCEL · GOOGLE APPS SCRIPT</div><p>Automated data tracking and updates, email notifications, and pivot-based summaries to reduce manual follow-ups and improve reporting visibility.</p></div></div>
@@ -78,9 +764,82 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="card half"><div class="project"><h3>Marketing Ad Analysis Using Viewer Duration</h3><div class="stack">PYTHON · PANDAS · MATPLOTLIB · SEABORN</div><p>Analysed 10K+ rows of viewer stream data to identify optimal ad placement windows and prepared visual reports to support business decisions.</p></div></div>
 <div class="card full"><h3>Education & certification</h3><p><b>PG Diploma in Big Data Analytics</b> · CDAC, Noida · 2024–2025</p><p><b>B.Tech., Electrical & Electronics</b> · M B M Engineering College, Jodhpur · 2012–2016</p><p><b>SQL Certification</b> · HackerRank · 2024</p><p class="muted">Languages: Hindi (Native) · English (Professional working proficiency)</p></div>
 </div></section>
-</main><footer>Girish Kumar · Data & Business Intelligence Portfolio · Prepared from the supplied CV</footer>
+
+<section id="thinking" class="panel">
+<div class="sectionhead"><div><h2>Business Thinking & Data Understanding</h2><p>How I translate a business objective into an analytical question, reliable evidence and a decision.</p></div></div>
+<div class="grid">
+<div class="card full"><h3>My approach: from business problem to decision</h3>
+<div class="process">
+<div class="step"><b>01 · Understand</b><span>Clarify the objective, users and decision required.</span></div>
+<div class="step"><b>02 · Define</b><span>Translate objectives into KPIs and business questions.</span></div>
+<div class="step"><b>03 · Validate</b><span>Check source data, definitions and data quality.</span></div>
+<div class="step"><b>04 · Analyse</b><span>Find trends, variances, bottlenecks and drivers.</span></div>
+<div class="step"><b>05 · Act & track</b><span>Recommend an owner, action, target and review cadence.</span></div>
+</div>
+<div class="insight"><b>Core principle:</b> a dashboard is useful when it helps someone understand what changed, why it matters, what to do next and whether the action worked.</div></div>
+<div class="card half"><h3>Business context I look for</h3><ul><li>What outcome is the business trying to improve?</li><li>Which process drives that outcome?</li><li>Who owns the process and next decision?</li><li>What are the KPI definitions, targets and time periods?</li><li>What constraints or dependencies affect execution?</li></ul></div>
+<div class="card half"><h3>How I assess data quality</h3><ul><li>Reconcile totals against source systems and control reports.</li><li>Check duplicates, missing values and invalid categories.</li><li>Validate date logic, status transitions and master-data mappings.</li><li>Keep KPI definitions consistent across reports.</li><li>Make assumptions and data limitations visible.</li></ul></div>
+
+<div class="card full">
+<h3>Sales Analytics & Commercial Thinking</h3>
+<p class="muted">I connect sales data with commercial objectives to explain performance, identify revenue risks and support better sales decisions.</p>
+<div class="casegrid">
+<div class="casecell"><b>Revenue & target analysis</b><span>Track actual versus target, achievement %, revenue variance, growth trends and target gaps by period, product, customer and sales owner.</span></div>
+<div class="casecell"><b>Pipeline & forecasting</b><span>Assess pipeline coverage, opportunity value, stage ageing, expected close dates, weighted pipeline and forecast versus actual performance.</span></div>
+<div class="casecell"><b>Conversion & sales effectiveness</b><span>Analyse lead-to-opportunity and opportunity-to-win conversion, stage-wise drop-offs, win/loss patterns and sales-cycle duration.</span></div>
+<div class="casecell"><b>Customer & product profitability</b><span>Compare customer contribution, repeat business, product mix, order value and margin indicators where reliable cost data is available.</span></div>
+</div>
+<div class="caprow"><b>Business questions</b><span>Are we on track to achieve the sales target? Where is the revenue gap coming from?</span><span>Break down the variance by product, region, customer, owner and time period.</span></div>
+<div class="caprow"><b>Pipeline quality</b><span>Is the pipeline sufficient and likely to convert?</span><span>Review stage distribution, ageing, next-action discipline and historical conversion.</span></div>
+<div class="caprow"><b>Customer insight</b><span>Which customers drive revenue, growth or concentration risk?</span><span>Segment customers by contribution, recency, frequency and order value.</span></div>
+<div class="caprow"><b>Actionable decision</b><span>What should sales leadership do next?</span><span>Prioritise at-risk opportunities, address conversion bottlenecks, focus on high-potential accounts and assign owners with due dates.</span></div>
+<div class="callout"><b>My sales analytics approach</b><p>Move beyond reporting revenue totals. Explain what is driving performance, where the gap or opportunity exists, what action is required and how the impact should be monitored.</p></div>
+</div>
+
+<div class="card full"><h3>Business questions I can help answer</h3><div class="grid">
+<div class="card half"><b>Sales & pipeline</b><p class="muted">Where are opportunities slowing down? Which stages or segments need attention? What is the gap between pipeline and target?</p></div>
+<div class="card half"><b>Operations & production</b><p class="muted">Where are delays occurring? Which process, shift or work centre contributes to the variance?</p></div>
+<div class="card half"><b>Inventory & procurement</b><p class="muted">Which items are overstocked, slow-moving or at risk of shortage? Are replenishment levels aligned with usage?</p></div>
+<div class="card half"><b>Projects & delivery</b><p class="muted">Which orders are delayed? What dependencies are open? Which actions are blocking installation and closure?</p></div>
+</div></div></div></section>
+
+<section id="solutions" class="panel">
+<div class="sectionhead"><div><h2>Actionable Business Solutions</h2><p>Examples of how I structure analysis into practical next steps. Explore practical solution walkthroughs using sample business situations and data. Each walkthrough shows the analysis, decision logic and recommended next action.</p></div><select id="solutionFilter" aria-label="Filter solution examples"><option value="all">All business areas</option><option value="sales">Sales & pipeline</option><option value="operations">Operations</option><option value="inventory">Inventory</option><option value="projects">Project delivery</option></select></div>
+<div class="grid">
+<div class="card full"><h3>Insight-to-action operating model</h3><div class="process">
+<div class="step"><b>Signal</b><span>What does the data show?</span></div><div class="step"><b>Diagnosis</b><span>What may be driving it?</span></div><div class="step"><b>Recommendation</b><span>What should change?</span></div><div class="step"><b>Ownership</b><span>Who will do it by when?</span></div><div class="step"><b>Measurement</b><span>Did the KPI improve?</span></div>
+</div></div>
+<div class="card full solution" data-kind="sales"><div class="casehead"><h3>01 · Sales pipeline visibility</h3><span class="tagline">Solution walkthrough · Sample data</span></div><div class="casegrid">
+<div class="casecell"><b>Business problem</b><span>Pipeline value is visible, but stalled opportunities and stage leakage are not.</span></div><div class="casecell"><b>Data to analyse</b><span>Opportunity, stage, value, owner, created date, last activity and expected close date.</span></div><div class="casecell"><b>Insight to generate</b><span>Ageing by stage, stage conversion, overdue next steps and value concentration.</span></div><div class="casecell"><b>Actionable solution</b><span>Prioritise aged high-value opportunities, assign next actions and review conversion weekly.</span></div>
+</div><p class="muted"><b>KPIs:</b> pipeline value, stage conversion, opportunity ageing, win rate and forecast versus actual.</p></div>
+<div class="card full solution" data-kind="operations"><div class="casehead"><h3>02 · Production delay and bottleneck analysis</h3><span class="tagline">Solution walkthrough · Sample data</span></div><div class="casegrid">
+<div class="casecell"><b>Business problem</b><span>Production output is below plan, but the main source of delay is unclear.</span></div><div class="casecell"><b>Data to analyse</b><span>Plan, actual output, shift, process, downtime reason, rejection and available hours.</span></div><div class="casecell"><b>Insight to generate</b><span>Plan-versus-actual variance, recurring downtime and process-level bottlenecks.</span></div><div class="casecell"><b>Actionable solution</b><span>Validate top loss reasons with production teams, assign corrective actions and track recovery.</span></div>
+</div><p class="muted"><b>KPIs:</b> plan attainment, downtime, cycle time, rejection rate and process-wise output.</p></div>
+<div class="card full solution" data-kind="inventory"><div class="casehead"><h3>03 · Inventory health and replenishment</h3><span class="tagline">Solution walkthrough · Sample data</span></div><div class="casegrid">
+<div class="casecell"><b>Business problem</b><span>Capital is tied up in excess stock while critical items may still face shortages.</span></div><div class="casecell"><b>Data to analyse</b><span>Opening stock, receipts, issues, consumption, lead time, reorder level and item criticality.</span></div><div class="casecell"><b>Insight to generate</b><span>Slow-moving stock, days of inventory, consumption variability and shortage exposure.</span></div><div class="casecell"><b>Actionable solution</b><span>Review reorder parameters, investigate non-moving stock and align replenishment with usage.</span></div>
+</div><p class="muted"><b>KPIs:</b> stock ageing, inventory turns, stockout frequency, excess stock and material availability.</p></div>
+<div class="card full solution" data-kind="projects"><div class="casehead"><h3>04 · Order-to-installation project control</h3><span class="tagline">Solution walkthrough · Sample data</span></div><div class="casegrid">
+<div class="casecell"><b>Business problem</b><span>Orders are at different execution stages and pending dependencies are not visible together.</span></div><div class="casecell"><b>Data to analyse</b><span>Order date, promised date, production, dispatch, site readiness, installation and owner.</span></div><div class="casecell"><b>Insight to generate</b><span>Stage ageing, overdue milestones, dependency patterns and orders at risk.</span></div><div class="casecell"><b>Actionable solution</b><span>Use an exception tracker with named owners, due dates, escalation rules and regular reviews.</span></div>
+</div><p class="muted"><b>KPIs:</b> on-time delivery, stage ageing, overdue actions, installation completion and closure rate.</p></div>
+
+<div class="card full"><h3>From analysis to management action</h3>
+<div class="caprow"><b>What changed?</b><span>Show variance against target or previous period.</span><span>Use a clear KPI definition and comparison period.</span></div>
+<div class="caprow"><b>Why did it change?</b><span>Segment data to isolate likely drivers.</span><span>Validate causes with process owners before concluding.</span></div>
+<div class="caprow"><b>What should happen next?</b><span>Recommend a specific action and priority.</span><span>Assign an accountable owner and due date.</span></div>
+<div class="caprow"><b>Did it work?</b><span>Track the KPI after implementation.</span><span>Compare actual outcome with the baseline.</span></div>
+<div class="callout"><b>My delivery focus</b><p>Make business performance understandable, highlight exceptions early and help teams move from reporting a problem to owning a measurable corrective action.</p></div>
+</div></div></section>
+
+
+</main><footer>Girish Kumar · Data & Business Intelligence Portfolio · Business insights, analytics and automation</footer>
 <script>
 const tabs=[...document.querySelectorAll('.tab')], panels=[...document.querySelectorAll('.panel')];
 tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));panels.forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
 document.getElementById('impactFilter').addEventListener('change',e=>{document.querySelectorAll('.impact').forEach(c=>c.style.display=e.target.value==='all'||c.dataset.kind===e.target.value?'block':'none')});
+
+document.getElementById('solutionFilter').addEventListener('change',e=>{document.querySelectorAll('.solution').forEach(c=>c.style.display=e.target.value==='all'||c.dataset.kind===e.target.value?'block':'none')});
+
+
+
+
 </script></body></html>
